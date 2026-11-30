@@ -1,0 +1,14 @@
+# Feature flags and limits.
+
+# Maximum tool calls the agent may make for one guest message.
+max_tool_steps: 5
+
+# Settings drawer switch that lowers the limit for the current session (to demo the stop).
+demo_step_limit_switch: true
+demo_step_limit_value: 1
+
+# Read-only staff page at /staff with the full (guest + internal) checklists.
+staff_page: true
+
+# Write one JSON trace per request to runtime_trace_dir.
+runtime_traces: true

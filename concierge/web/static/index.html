@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunrise Hostel Concierge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='8' fill='%23e8603c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 22h24" stroke="#f2a93b" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M8 22a8 8 0 0 1 16 0" fill="#e8603c"/>
+        <path d="M16 6v4M6.5 10.5l2.8 2.8M25.5 10.5l-2.8 2.8" stroke="#f2a93b" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div><span id="app-title">Sunrise Hostel Concierge</span><small id="app-tagline"></small></div>
+    </div>
+    <div class="spacer"></div>
+    <div id="guest-chip" class="guest-chip hidden"><span class="avatar" id="guest-initials"></span><span id="guest-label"></span></div>
+    <button id="signout" class="icon-btn hidden" type="button">Switch guest</button>
+  </header>
+
+  <main>
+    <!-- Sign-in picker -->
+    <section id="signin" class="signin hidden">
+      <h1>Welcome to Sunrise Hostel</h1>
+      <p class="lead">Choose who is signed in. The concierge gets your booking from this sign-in, so you never type a guest id or room number.</p>
+      <div id="guest-grid" class="guest-grid" role="listbox" aria-label="Guests"></div>
+      <div class="actions">
+        <button id="continue" class="btn" type="button" disabled>Continue</button>
+        <span class="note">Mock sign-in for this demo. No password is involved.</span>
+      </div>
+    </section>
+
+    <!-- Guest chat -->
+    <section id="workspace" class="workspace hidden">
+      <div class="chat">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="suggestions" class="suggestions"></div>
+        <form id="composer" class="composer" autocomplete="off">
+          <input id="input" type="text" placeholder="Ask about your booking, check-in or checkout" maxlength="2000">
+          <button id="send" class="btn" type="submit">Send</button>
+        </form>
+      </div>
+
+      <aside class="side">
+        <details class="panel" id="trace-panel" open>
+          <summary>Agent trace <span id="trace-count" class="hint"></span></summary>
+          <div class="body">
+            <p class="hint">Each step of the LangGraph loop for this session: model decisions, approval gate, MCP tool results and the step guard.</p>
+            <ol id="trace" class="trace"></ol>
+          </div>
+        </details>
+
+        <details class="panel" id="settings-panel">
+          <summary>Settings</summary>
+          <div class="body">
+            <div class="setting" id="demo-limit-row">
+              <div>Demo: step limit = <span id="demo-limit-value">1</span><small>Lowers the tool-step limit for this session to show the loop stopping. Normal limit: <span id="normal-limit">5</span>.</small></div>
+              <input type="checkbox" id="demo-limit" aria-label="Demo step limit">
+            </div>
+            <div class="setting">
+              <div>Reset demo data<small>Puts every booking back to the seed file.</small></div>
+              <button id="reset" class="btn secondary" type="button">Reset</button>
+            </div>
+            <div class="toast" id="settings-toast"></div>
+          </div>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

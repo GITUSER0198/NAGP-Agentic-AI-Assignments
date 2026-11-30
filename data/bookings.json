@@ -1,0 +1,84 @@
+{
+  "hostel": {
+    "name": "Sunrise Hostel",
+    "standard_check_in_time": "14:00",
+    "standard_checkout_time": "11:00"
+  },
+  "guests": [
+    {
+      "guest_id": "G-1001",
+      "name": "Dhruv Goel",
+      "room": "305",
+      "check_in_date": "2026-11-26",
+      "checkout_date": "2026-12-03",
+      "status": "checked-in",
+      "booked_via": "Nagarro travel desk",
+      "balance_due": 0
+    },
+    {
+      "guest_id": "G-1002",
+      "name": "Test User 1",
+      "room": "204",
+      "check_in_date": "2026-11-25",
+      "checkout_date": "2026-12-01",
+      "status": "checked-in",
+      "booked_via": "Walk-in",
+      "balance_due": 18.5
+    },
+    {
+      "guest_id": "G-1003",
+      "name": "Test User 2",
+      "room": "112",
+      "check_in_date": "2026-12-05",
+      "checkout_date": "2026-12-08",
+      "status": "booked",
+      "booked_via": "Hostel website",
+      "balance_due": 42.0
+    },
+    {
+      "guest_id": "G-1004",
+      "name": "Test User 3",
+      "room": "410",
+      "check_in_date": "2026-11-18",
+      "checkout_date": "2026-11-22",
+      "status": "checked-out",
+      "booked_via": "Hostel website",
+      "balance_due": 0
+    },
+    {
+      "guest_id": "G-1005",
+      "name": "Test User 4",
+      "room": "118",
+      "check_in_date": "2026-11-27",
+      "checkout_date": "2026-11-30",
+      "status": "checked-in",
+      "booked_via": "Travel agent",
+      "balance_due": 0
+    }
+  ],
+  "checklists": {
+    "check_in": [
+      { "id": "ci-id", "label": "Show a photo ID at the front desk", "visibility": "guest" },
+      { "id": "ci-key", "label": "Collect your key card", "visibility": "guest" },
+      { "id": "ci-rules", "label": "Read the house rules (quiet hours 11:00 PM to 7:00 AM)", "visibility": "guest" },
+      { "id": "ci-locker", "label": "Note your locker number and code", "visibility": "guest" },
+      { "id": "ci-verify", "label": "Verify ID against the booking", "visibility": "internal" },
+      { "id": "ci-assign-locker", "label": "Assign a locker and set its code", "visibility": "internal" },
+      { "id": "ci-occupied", "label": "Mark the room occupied in the housekeeping board", "visibility": "internal" },
+      { "id": "ci-welcome", "label": "Hand over the welcome pack and Wi-Fi card", "visibility": "internal" }
+    ],
+    "checkout": [
+      { "id": "co-time", "label": "Confirm your departure time", "visibility": "guest" },
+      { "id": "co-belongings", "label": "Check the room and your locker for belongings", "visibility": "guest" },
+      { "id": "co-laundry", "label": "Collect any laundry from the laundry desk", "visibility": "guest" },
+      { "id": "co-key", "label": "Return your key card at the front desk", "visibility": "guest" },
+      { "id": "co-balance", "label": "Settle any balance due", "visibility": "guest" },
+      { "id": "co-inspect", "label": "Room inspection after departure", "visibility": "internal" },
+      { "id": "co-minibar", "label": "Minibar and damage check", "visibility": "internal" },
+      { "id": "co-linen", "label": "Linen and laundry count", "visibility": "internal" },
+      { "id": "co-keycard", "label": "Deactivate the key card", "visibility": "internal" },
+      { "id": "co-deposit", "label": "Release the deposit", "visibility": "internal" },
+      { "id": "co-housekeeping", "label": "Assign housekeeping for turnover", "visibility": "internal" }
+    ]
+  }
+}

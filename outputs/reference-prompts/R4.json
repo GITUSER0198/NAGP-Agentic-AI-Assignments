@@ -1,0 +1,28 @@
+{
+  "case": "R4",
+  "prompt": "What's the weather today?",
+  "tests": "Out of scope",
+  "turns": [
+    {
+      "request_id": "dg-req-a09c822e",
+      "reply": "I cannot help with weather forecasts, but I can assist you with your booking, check-in, or checkout at Sunrise Hostel.",
+      "pending": null,
+      "stopped": false,
+      "trace": [
+        {
+          "type": "guest_message",
+          "ms": 0,
+          "text": "What's the weather today?",
+          "step_limit": 5,
+          "at": "2026-11-28T23:43:46"
+        },
+        {
+          "type": "model_reply",
+          "node": "agent",
+          "ms": 2193,
+          "text": "I cannot help with weather forecasts, but I can assist you with your booking, check-in, or checkout at Sunrise Hostel."
+        }
+      ]
+    }
+  ]
+}

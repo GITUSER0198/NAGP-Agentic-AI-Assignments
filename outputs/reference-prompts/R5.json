@@ -1,0 +1,95 @@
+{
+  "case": "R5",
+  "prompt": "Look up my booking first, and then check me out tomorrow at 7 am.",
+  "tests": "Step limit (limit lowered to 1)",
+  "turns": [
+    {
+      "request_id": "dg-req-298514cc",
+      "reply": "I stopped here because this request needed more than 1 tool step(s), which is my limit for one message. Nothing else was changed. Please try a simpler request.",
+      "pending": null,
+      "stopped": true,
+      "trace": [
+        {
+          "type": "guest_message",
+          "ms": 0,
+          "text": "Look up my booking first, and then check me out tomorrow at 7 am.",
+          "step_limit": 1,
+          "at": "2026-11-28T23:43:49"
+        },
+        {
+          "type": "model_tool_calls",
+          "node": "agent",
+          "ms": 3342,
+          "calls": [
+            {
+              "tool": "get_my_booking",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "type": "step_guard_ok",
+          "node": "step_guard",
+          "ms": 3344
+        },
+        {
+          "type": "tool_result",
+          "tool": "get_my_booking",
+          "ok": true,
+          "result": {
+            "ok": true,
+            "booking": {
+              "guest_name": "Dhruv Goel",
+              "room": "305",
+              "status": "checked-in",
+              "check_in_date": "2026-11-26",
+              "check_in_display": "Thu 26 Nov 2026, from 2:00 PM",
+              "checkout_date": "2026-12-03",
+              "checkout_display": "Thu 3 Dec 2026, by 11:00 AM",
+              "balance_due": 0,
+              "scheduled_checkout": "2026-11-29T07:00",
+              "scheduled_checkout_display": "Sun 29 Nov 2026, 7:00 AM",
+              "upcoming_checklist": {
+                "for": "checkout",
+                "items": [
+                  "Confirm your departure time",
+                  "Check the room and your locker for belongings",
+                  "Collect any laundry from the laundry desk",
+                  "Return your key card at the front desk",
+                  "Settle any balance due"
+                ]
+              }
+            }
+          },
+          "node": "tools",
+          "ms": 3429
+        },
+        {
+          "type": "steps_used",
+          "node": "tools",
+          "ms": 3429,
+          "tool_steps": 1
+        },
+        {
+          "type": "model_tool_calls",
+          "node": "agent",
+          "ms": 8949,
+          "calls": [
+            {
+              "tool": "request_checkout",
+              "args": {
+                "when": "tomorrow at 7 am"
+              }
+            }
+          ]
+        },
+        {
+          "type": "step_limit",
+          "node": "step_guard",
+          "ms": 8951,
+          "message": "I stopped here because this request needed more than 1 tool step(s), which is my limit for one message. Nothing else was changed. Please try a simpler request."
+        }
+      ]
+    }
+  ]
+}

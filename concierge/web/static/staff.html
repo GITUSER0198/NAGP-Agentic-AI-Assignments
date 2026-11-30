@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunrise Hostel: staff view</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 22h24" stroke="#f2a93b" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M8 22a8 8 0 0 1 16 0" fill="#e8603c"/>
+        <path d="M16 6v4M6.5 10.5l2.8 2.8M25.5 10.5l-2.8 2.8" stroke="#f2a93b" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div>Sunrise Hostel<small>Front desk and housekeeping view (read-only)</small></div>
+    </div>
+    <div class="spacer"></div>
+    <button id="refresh" class="icon-btn" type="button">Refresh</button>
+  </header>
+  <main class="staff">
+    <p class="counts">Guests see only the items marked <span class="badge guest">Guest</span>. Items marked
+      <span class="badge internal">Internal</span> are filtered out by the MCP server and never reach the guest or the model.
+      <span id="updated"></span></p>
+    <table>
+      <thead><tr><th>Guest</th><th>Room</th><th>Status</th><th>Stay</th><th>Scheduled</th><th>Checklists</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <footer id="footer"></footer>
+  <script src="/static/staff.js"></script>
+</body>
+</html>

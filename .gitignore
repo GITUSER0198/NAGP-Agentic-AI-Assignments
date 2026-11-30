@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Secrets and local settings
+.env
+data/.signing-secret
+
+# Runtime data (the seed file data/bookings.json stays tracked)
+data/bookings.state.json
+data/*.tmp
+data/traces/
+data/*.pid
+logs/
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

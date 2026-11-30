@@ -1,0 +1,33 @@
+/* Theme tokens: the whole look of the app is driven from this one file. */
+:root {
+  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+
+  --bg: #fbf7f2;
+  --surface: #ffffff;
+  --surface-muted: #f4ede4;
+  --border: #e6dccf;
+  --text: #1f2a37;
+  --text-muted: #6b7280;
+
+  --brand: #e8603c;          /* sunrise coral */
+  --brand-strong: #c94a28;
+  --brand-soft: #fde6dc;
+  --accent: #f2a93b;         /* morning amber */
+  --navy: #22314a;
+
+  --ok: #1f8a5b;
+  --ok-soft: #dff3e9;
+  --warn: #b7791f;
+  --warn-soft: #fdf1d8;
+  --danger: #c0392b;
+  --danger-soft: #fbe3e0;
+  --info: #2f6fb0;
+  --info-soft: #e1edf9;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow: 0 1px 2px rgba(31, 42, 55, 0.06), 0 6px 20px rgba(31, 42, 55, 0.06);
+  --gap: 16px;
+}
