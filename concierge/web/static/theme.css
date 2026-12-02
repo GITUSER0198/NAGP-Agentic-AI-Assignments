@@ -1,33 +1,33 @@
-/* Theme tokens: the whole look of the app is driven from this one file. */
 :root {
-  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
-
-  --bg: #fbf7f2;
-  --surface: #ffffff;
-  --surface-muted: #f4ede4;
-  --border: #e6dccf;
-  --text: #1f2a37;
-  --text-muted: #6b7280;
-
-  --brand: #e8603c;          /* sunrise coral */
-  --brand-strong: #c94a28;
-  --brand-soft: #fde6dc;
-  --accent: #f2a93b;         /* morning amber */
-  --navy: #22314a;
-
-  --ok: #1f8a5b;
-  --ok-soft: #dff3e9;
-  --warn: #b7791f;
-  --warn-soft: #fdf1d8;
-  --danger: #c0392b;
-  --danger-soft: #fbe3e0;
-  --info: #2f6fb0;
-  --info-soft: #e1edf9;
-
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --shadow: 0 1px 2px rgba(31, 42, 55, 0.06), 0 6px 20px rgba(31, 42, 55, 0.06);
-  --gap: 16px;
+  color-scheme: light dark;
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --bg: light-dark(#dce9e4, #14282d);
+  --shell: light-dark(#f3eee4e0, #10232adc);
+  --surface: light-dark(#fffaf2ef, #1c3037ee);
+  --surface-muted: light-dark(#f1e9db, #263d44);
+  --surface-selected: light-dark(#e2f2eb, #153f41);
+  --border: light-dark(#c9c5b9, #3d575d);
+  --text: light-dark(#152c3e, #f8f1e5);
+  --text-muted: light-dark(#465965, #b8c9ca);
+  --brand: #0f766e;
+  --brand-strong: #0c625c;
+  --on-brand: #ffffff;
+  --link: light-dark(#0d655d, #80d9ca);
+  --accent: #b7793f;
+  --navy: #142c3d;
+  --ok: light-dark(#1b6347, #9be6c4);
+  --ok-soft: light-dark(#dceee4, #22483b);
+  --warn: light-dark(#744616, #ffdaa4);
+  --warn-soft: light-dark(#f7e7cd, #4a3622);
+  --danger: light-dark(#94382e, #ffc4bc);
+  --danger-soft: light-dark(#f9e4df, #512d2e);
+  --info: light-dark(#275d84, #bce0fb);
+  --info-soft: light-dark(#e3edf4, #263f54);
+  --scrim: light-dark(#10253380, #061215aa);
+  --shadow: 0 16px 44px #10253335;
+  --radius: 18px;
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
