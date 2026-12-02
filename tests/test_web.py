@@ -16,9 +16,31 @@ def client_with(store, script, monkeypatch):
     return TestClient(web.app)
 
 
+def test_pages_and_assets_always_revalidate(store, monkeypatch):
+    client = client_with(store, [], monkeypatch)
+    for path in ("/", "/static/app.js", "/static/app.css"):
+        assert client.get(path).headers["cache-control"] == "no-cache"
+
+
 def test_chat_requires_sign_in(store, monkeypatch):
     client = client_with(store, [], monkeypatch)
     assert client.post("/api/chat", json={"message": "hi"}).status_code == 401
+
+
+def test_advanced_page_is_separate_from_guest_markup():
+    client = TestClient(web.app)
+    advanced = client.get("/advanced")
+    assert advanced.status_code == 200
+    assert 'id="advanced-mode"' in advanced.text
+    assert 'href="/staff"' in advanced.text
+
+    guest = client.get("/")
+    assert guest.status_code == 200
+    for markup in (
+        "Agent trace", "Demo: step limit", "Reset demo data", 'id="trace-panel"',
+        'id="settings-panel"', 'id="advanced-sheet"', 'href="/advanced"',
+    ):
+        assert markup not in guest.text
 
 
 def test_full_approval_flow_over_http(store, monkeypatch):
