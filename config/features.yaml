@@ -12,3 +12,6 @@ staff_page: true
 
 # Write one JSON trace per request to runtime_trace_dir.
 runtime_traces: true
+
+# Show elapsed time: the seconds counter while the agent replies, and the ms column in the trace.
+show_timings: true

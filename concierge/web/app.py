@@ -24,6 +24,19 @@ STATIC = Path(__file__).resolve().parent / "static"
 app = FastAPI(title="Sunrise Hostel Concierge", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
+
+@app.middleware("http")
+async def revalidate_pages(request: Request, call_next):
+    """Make browsers check for a newer page, script or stylesheet on every load.
+
+    The ETag still lets an unchanged file come back as a cheap 304, but an updated
+    app.js or app.css is never mixed with a stale copy from the browser cache.
+    """
+    response = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
 store = BookingStore()
 sessions = SessionStore()
 _runner: dict[str, ConciergeRunner] = {}
@@ -68,6 +81,11 @@ def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/advanced")
+def advanced_page() -> FileResponse:
+    return FileResponse(STATIC / "advanced.html")
+
+
 @app.get("/staff")
 def staff_page() -> FileResponse:
     if not config.features().get("staff_page", True):
@@ -85,6 +103,7 @@ def ui_config() -> dict:
         "max_tool_steps": f["max_tool_steps"],
         "demo_step_limit_switch": f["demo_step_limit_switch"],
         "demo_step_limit_value": f["demo_step_limit_value"],
+        "show_timings": f.get("show_timings", False),
         "today": config.today().isoformat(),
     }
 
