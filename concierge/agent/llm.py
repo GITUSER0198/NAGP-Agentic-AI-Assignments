@@ -1,4 +1,4 @@
-"""Chat model factory (Gemini, Flash tier by default)."""
+"""Chat model factory (Gemini 3.5 Flash-Lite by default, set in config/settings.yaml)."""
 
 from __future__ import annotations
 
