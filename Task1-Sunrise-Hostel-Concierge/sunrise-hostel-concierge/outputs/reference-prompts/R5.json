@@ -1,0 +1,45 @@
+{
+  "case": "R5",
+  "prompt": "Look up my booking first, and then check me out tomorrow at 7 am.",
+  "tests": "Step limit (limit lowered to 1)",
+  "turns": [
+    {
+      "request_id": "dg-req-2987799f",
+      "reply": "I stopped here because this request needed more than 1 tool step(s), which is my limit for one message. Nothing else was changed. Please try a simpler request.",
+      "pending": null,
+      "stopped": true,
+      "trace": [
+        {
+          "type": "guest_message",
+          "ms": 0,
+          "text": "Look up my booking first, and then check me out tomorrow at 7 am.",
+          "step_limit": 1,
+          "at": "2026-12-01T19:16:50"
+        },
+        {
+          "type": "model_tool_calls",
+          "node": "agent",
+          "ms": 723,
+          "calls": [
+            {
+              "tool": "get_my_booking",
+              "args": {}
+            },
+            {
+              "tool": "request_checkout",
+              "args": {
+                "when": "tomorrow at 7 am"
+              }
+            }
+          ]
+        },
+        {
+          "type": "step_limit",
+          "node": "step_guard",
+          "ms": 725,
+          "message": "I stopped here because this request needed more than 1 tool step(s), which is my limit for one message. Nothing else was changed. Please try a simpler request."
+        }
+      ]
+    }
+  ]
+}

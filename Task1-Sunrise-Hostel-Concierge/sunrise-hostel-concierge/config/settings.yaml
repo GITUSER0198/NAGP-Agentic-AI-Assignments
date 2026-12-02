@@ -1,0 +1,19 @@
+# Runtime settings. Every port and path is defined here once.
+host: 127.0.0.1
+web_port: 47812
+mcp_port: 47813
+mcp_path: /mcp
+
+# Gemini model id. Overridden by the GEMINI_MODEL environment variable.
+gemini_model: gemini-3.5-flash-lite
+
+# Pretend "today" is this date (YYYY-MM-DD). Leave blank to use the real date.
+# Set it when recording after the stay dates in data/bookings.json have passed.
+demo_today: ""
+
+# Data files, relative to the project root.
+seed_file: data/bookings.json
+state_file: data/bookings.state.json
+runtime_trace_dir: data/traces
+runtime_trace_keep: 200
+log_dir: logs

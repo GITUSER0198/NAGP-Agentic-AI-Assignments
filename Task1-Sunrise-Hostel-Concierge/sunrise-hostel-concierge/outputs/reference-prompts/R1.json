@@ -1,0 +1,80 @@
+{
+  "case": "R1",
+  "prompt": "When is my checkout, and which room am I in?",
+  "tests": "Read tool",
+  "turns": [
+    {
+      "request_id": "dg-req-8c80a801",
+      "reply": "You are in room 305, and your checkout is scheduled for Thursday, December 3, 2026, by 11:00 AM.",
+      "pending": null,
+      "stopped": false,
+      "trace": [
+        {
+          "type": "guest_message",
+          "ms": 0,
+          "text": "When is my checkout, and which room am I in?",
+          "step_limit": 5,
+          "at": "2026-12-01T19:16:44"
+        },
+        {
+          "type": "model_tool_calls",
+          "node": "agent",
+          "ms": 1228,
+          "calls": [
+            {
+              "tool": "get_my_booking",
+              "args": {}
+            }
+          ]
+        },
+        {
+          "type": "step_guard_ok",
+          "node": "step_guard",
+          "ms": 1229
+        },
+        {
+          "type": "tool_result",
+          "tool": "get_my_booking",
+          "ok": true,
+          "result": {
+            "ok": true,
+            "booking": {
+              "guest_name": "Dhruv Goel",
+              "room": "305",
+              "status": "checked-in",
+              "check_in_date": "2026-11-26",
+              "check_in_display": "Thu 26 Nov 2026, from 2:00 PM",
+              "checkout_date": "2026-12-03",
+              "checkout_display": "Thu 3 Dec 2026, by 11:00 AM",
+              "balance_due": 0,
+              "upcoming_checklist": {
+                "for": "checkout",
+                "items": [
+                  "Confirm your departure time",
+                  "Check the room and your locker for belongings",
+                  "Collect any laundry from the laundry desk",
+                  "Return your key card at the front desk",
+                  "Settle any balance due"
+                ]
+              }
+            }
+          },
+          "node": "tools",
+          "ms": 1314
+        },
+        {
+          "type": "steps_used",
+          "node": "tools",
+          "ms": 1314,
+          "tool_steps": 1
+        },
+        {
+          "type": "model_reply",
+          "node": "agent",
+          "ms": 2182,
+          "text": "You are in room 305, and your checkout is scheduled for Thursday, December 3, 2026, by 11:00 AM."
+        }
+      ]
+    }
+  ]
+}

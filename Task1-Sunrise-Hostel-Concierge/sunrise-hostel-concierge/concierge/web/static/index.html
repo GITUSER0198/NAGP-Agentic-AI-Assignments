@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunrise Hostel Concierge</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/ui.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="bell-mark" data-bell></span>
+        <div><strong id="app-title">Sunrise Hostel</strong><small id="guest-label" hidden></small></div>
+      </div>
+      <div class="header-actions" id="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle></button>
+        <button id="signout" class="icon-btn" type="button" hidden>Switch guest</button>
+      </div>
+    </header>
+    <main class="guest-main">
+      <section id="signin" class="signin" hidden>
+        <div class="signin-intro">
+          <h1>Welcome to Sunrise Hostel</h1>
+          <p id="app-tagline">Choose your guest profile to open the concierge.</p>
+        </div>
+        <div id="guest-grid" class="guest-grid" role="group" aria-label="Guests"></div>
+        <button id="continue" class="btn continue" type="button" disabled>Continue</button>
+      </section>
+      <section id="workspace" class="workspace" aria-label="Concierge chat" hidden>
+        <div id="messages" class="messages" role="log" aria-label="Messages"></div>
+        <form id="composer" class="composer" autocomplete="off">
+          <input id="input" type="text" aria-label="Message" placeholder="Ask about your stay" maxlength="2000">
+          <button id="send" class="btn" type="submit">Send</button>
+        </form>
+      </section>
+      <p id="page-status" class="page-status" role="status" hidden></p>
+    </main>
+    <footer id="footer"></footer>
+  </div>
+</body>
+</html>

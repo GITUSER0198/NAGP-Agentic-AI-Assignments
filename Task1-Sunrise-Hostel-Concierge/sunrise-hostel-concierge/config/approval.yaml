@@ -1,0 +1,5 @@
+# Tools listed here pause for the guest's Approve or Reject before they run.
+# The agent graph (approval_gate node) and the MCP server both read this file.
+requires_approval:
+  - request_check_in
+  - request_checkout

@@ -1,0 +1,17 @@
+# Feature flags and limits.
+
+# Maximum tool calls the agent may make for one guest message.
+max_tool_steps: 5
+
+# Switch on the Advanced page that lowers the limit for the current session.
+demo_step_limit_switch: true
+demo_step_limit_value: 1
+
+# Read-only staff page at /staff with the full (guest + internal) checklists.
+staff_page: true
+
+# Write one JSON trace per request to runtime_trace_dir.
+runtime_traces: true
+
+# Show elapsed time: the seconds counter while the agent replies, and the ms column in the trace.
+show_timings: true

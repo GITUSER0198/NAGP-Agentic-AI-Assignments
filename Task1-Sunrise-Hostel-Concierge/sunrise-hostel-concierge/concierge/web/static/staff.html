@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff view | Sunrise Hostel</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/ui.js"></script>
+  <script defer src="/static/staff.js"></script>
+</head>
+<body>
+  <div class="app-shell staff-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="bell-mark" data-bell></span>
+        <strong>Sunrise Hostel</strong>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle></button>
+        <button id="refresh" class="icon-btn" type="button">Refresh</button>
+      </div>
+    </header>
+    <main class="staff">
+      <section class="staff-intro">
+        <h1>Staff view</h1>
+        <p class="staff-note">Front desk and housekeeping view (read-only). Guests see items marked
+          <span class="badge guest">Guest</span>. Items marked <span class="badge internal">Internal</span> are for staff.</p>
+        <p id="updated" class="staff-note" role="status"></p>
+      </section>
+      <table aria-label="Bookings">
+        <thead><tr><th scope="col">Guest</th><th scope="col">Room</th><th scope="col">Status</th><th scope="col">Stay</th><th scope="col">Scheduled</th><th scope="col">Checklists</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </main>
+    <footer id="footer"></footer>
+  </div>
+</body>
+</html>

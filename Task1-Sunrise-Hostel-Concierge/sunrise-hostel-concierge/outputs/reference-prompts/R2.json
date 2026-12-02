@@ -1,0 +1,160 @@
+{
+  "case": "R2",
+  "prompt": "Check me out tomorrow at 7 am.",
+  "tests": "Approval flow",
+  "turns": [
+    {
+      "request_id": "dg-req-aa475d5f",
+      "reply": "",
+      "pending": {
+        "approval_id": "dg-apr-af48ee4f4139",
+        "tool": "request_checkout",
+        "args": {
+          "when": "tomorrow at 7 am"
+        },
+        "preview": {
+          "ok": true,
+          "action": "checkout",
+          "guest_name": "Dhruv Goel",
+          "room": "305",
+          "when": "2026-12-02T07:00",
+          "when_display": "Wed 2 Dec 2026, 7:00 AM",
+          "is_now": false,
+          "effect": "Schedules your checkout for Wed 2 Dec 2026, 7:00 AM. You stay checked in until then.",
+          "guest_checklist": [
+            "Confirm your departure time",
+            "Check the room and your locker for belongings",
+            "Collect any laundry from the laundry desk",
+            "Return your key card at the front desk",
+            "Settle any balance due"
+          ],
+          "balance_due": 0,
+          "preview": true
+        }
+      },
+      "stopped": false,
+      "trace": [
+        {
+          "type": "guest_message",
+          "ms": 0,
+          "text": "Check me out tomorrow at 7 am.",
+          "step_limit": 5,
+          "at": "2026-12-01T19:16:46"
+        },
+        {
+          "type": "model_tool_calls",
+          "node": "agent",
+          "ms": 856,
+          "calls": [
+            {
+              "tool": "request_checkout",
+              "args": {
+                "when": "tomorrow at 7 am"
+              }
+            }
+          ]
+        },
+        {
+          "type": "step_guard_ok",
+          "node": "step_guard",
+          "ms": 857
+        },
+        {
+          "type": "approval_pending",
+          "node": "approval_gate",
+          "ms": 948,
+          "approval_id": "dg-apr-af48ee4f4139",
+          "tool": "request_checkout",
+          "args": {
+            "when": "tomorrow at 7 am"
+          },
+          "preview": {
+            "ok": true,
+            "action": "checkout",
+            "guest_name": "Dhruv Goel",
+            "room": "305",
+            "when": "2026-12-02T07:00",
+            "when_display": "Wed 2 Dec 2026, 7:00 AM",
+            "is_now": false,
+            "effect": "Schedules your checkout for Wed 2 Dec 2026, 7:00 AM. You stay checked in until then.",
+            "guest_checklist": [
+              "Confirm your departure time",
+              "Check the room and your locker for belongings",
+              "Collect any laundry from the laundry desk",
+              "Return your key card at the front desk",
+              "Settle any balance due"
+            ],
+            "balance_due": 0,
+            "preview": true
+          }
+        }
+      ]
+    },
+    {
+      "request_id": "dg-req-605a76ed",
+      "reply": "Your checkout has been scheduled for tomorrow, Wednesday, December 2 at 7:00 AM.",
+      "pending": null,
+      "stopped": false,
+      "trace": [
+        {
+          "type": "guest_decision",
+          "ms": 0,
+          "approval_id": "dg-apr-af48ee4f4139",
+          "approved": true,
+          "at": "2026-12-01T19:16:47"
+        },
+        {
+          "type": "approval_decision",
+          "node": "approval_gate",
+          "ms": 78,
+          "status": "approved"
+        },
+        {
+          "type": "tool_result",
+          "tool": "request_checkout",
+          "ok": true,
+          "result": {
+            "ok": true,
+            "done": "Checkout scheduled for Wed 2 Dec 2026, 7:00 AM. You stay checked in until then.",
+            "booking": {
+              "guest_name": "Dhruv Goel",
+              "room": "305",
+              "status": "checked-in",
+              "check_in_date": "2026-11-26",
+              "check_in_display": "Thu 26 Nov 2026, from 2:00 PM",
+              "checkout_date": "2026-12-03",
+              "checkout_display": "Thu 3 Dec 2026, by 11:00 AM",
+              "balance_due": 0,
+              "scheduled_checkout": "2026-12-02T07:00",
+              "scheduled_checkout_display": "Wed 2 Dec 2026, 7:00 AM",
+              "upcoming_checklist": {
+                "for": "checkout",
+                "items": [
+                  "Confirm your departure time",
+                  "Check the room and your locker for belongings",
+                  "Collect any laundry from the laundry desk",
+                  "Return your key card at the front desk",
+                  "Settle any balance due"
+                ]
+              }
+            }
+          },
+          "node": "tools",
+          "ms": 238
+        },
+        {
+          "type": "steps_used",
+          "node": "tools",
+          "ms": 238,
+          "tool_steps": 1
+        },
+        {
+          "type": "model_reply",
+          "node": "agent",
+          "ms": 896,
+          "text": "Your checkout has been scheduled for tomorrow, Wednesday, December 2 at 7:00 AM."
+        }
+      ]
+    }
+  ]
+}
