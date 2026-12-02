@@ -1,7 +1,7 @@
 # All user-facing and agent text in one place.
 
-app_title: Sunrise Hostel Concierge
-app_tagline: Your booking, check-in and checkout, handled in chat.
+app_title: Sunrise Hostel
+app_tagline: Choose your guest profile to open the concierge.
 footer: Built by Dhruv Goel · Nagarro NAGP 2026
 
 system_prompt: |
