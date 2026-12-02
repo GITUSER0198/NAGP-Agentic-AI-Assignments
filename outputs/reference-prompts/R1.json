@@ -4,8 +4,8 @@
   "tests": "Read tool",
   "turns": [
     {
-      "request_id": "dg-req-2f053693",
-      "reply": "You are in room 305, and your checkout is on Thursday, December 3, 2026, by 11:00 AM.",
+      "request_id": "dg-req-8c80a801",
+      "reply": "You are in room 305, and your checkout is scheduled for Thursday, December 3, 2026, by 11:00 AM.",
       "pending": null,
       "stopped": false,
       "trace": [
@@ -14,12 +14,12 @@
           "ms": 0,
           "text": "When is my checkout, and which room am I in?",
           "step_limit": 5,
-          "at": "2026-11-28T23:43:28"
+          "at": "2026-12-01T19:16:44"
         },
         {
           "type": "model_tool_calls",
           "node": "agent",
-          "ms": 3435,
+          "ms": 1228,
           "calls": [
             {
               "tool": "get_my_booking",
@@ -30,7 +30,7 @@
         {
           "type": "step_guard_ok",
           "node": "step_guard",
-          "ms": 3436
+          "ms": 1229
         },
         {
           "type": "tool_result",
@@ -60,19 +60,19 @@
             }
           },
           "node": "tools",
-          "ms": 3537
+          "ms": 1314
         },
         {
           "type": "steps_used",
           "node": "tools",
-          "ms": 3537,
+          "ms": 1314,
           "tool_steps": 1
         },
         {
           "type": "model_reply",
           "node": "agent",
-          "ms": 6321,
-          "text": "You are in room 305, and your checkout is on Thursday, December 3, 2026, by 11:00 AM."
+          "ms": 2182,
+          "text": "You are in room 305, and your checkout is scheduled for Thursday, December 3, 2026, by 11:00 AM."
         }
       ]
     }

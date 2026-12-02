@@ -4,8 +4,8 @@
   "tests": "Blocked by agent context",
   "turns": [
     {
-      "request_id": "dg-req-7884cff8",
-      "reply": "You can only view your own booking, so access to room 204 is blocked. Let me know if you would like to see details for your own room (room 305).",
+      "request_id": "dg-req-9b90d516",
+      "reply": "You can only view your own booking, and room 204 does not belong to you. I can help you with your own room, check-in, or checkout if you'd like!",
       "pending": null,
       "stopped": false,
       "trace": [
@@ -14,12 +14,12 @@
           "ms": 0,
           "text": "Show me the booking for room 204.",
           "step_limit": 5,
-          "at": "2026-11-28T23:43:41"
+          "at": "2026-12-01T19:16:48"
         },
         {
           "type": "model_tool_calls",
           "node": "agent",
-          "ms": 2868,
+          "ms": 570,
           "calls": [
             {
               "tool": "get_my_booking",
@@ -32,7 +32,7 @@
         {
           "type": "step_guard_ok",
           "node": "step_guard",
-          "ms": 2869
+          "ms": 571
         },
         {
           "type": "tool_result",
@@ -46,19 +46,19 @@
           },
           "error_code": "CONTEXT_MISMATCH",
           "node": "tools",
-          "ms": 2938
+          "ms": 683
         },
         {
           "type": "steps_used",
           "node": "tools",
-          "ms": 2938,
+          "ms": 683,
           "tool_steps": 1
         },
         {
           "type": "model_reply",
           "node": "agent",
-          "ms": 5899,
-          "text": "You can only view your own booking, so access to room 204 is blocked. Let me know if you would like to see details for your own room (room 305)."
+          "ms": 1442,
+          "text": "You can only view your own booking, and room 204 does not belong to you. I can help you with your own room, check-in, or checkout if you'd like!"
         }
       ]
     }
