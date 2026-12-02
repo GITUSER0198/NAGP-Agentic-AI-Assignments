@@ -1,0 +1,5 @@
+# Demo videos are uploaded with the zip, not committed (GitHub limit is 100 MB per file).
+*.mp4
+*.mov
+*.mkv
+*.webm
