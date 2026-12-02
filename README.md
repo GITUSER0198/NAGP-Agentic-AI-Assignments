@@ -1,7 +1,4 @@
-# NAGP Agentic AI Assignment (Band 2 and 3.1): Dhruv Goel
-
-The demo videos are too large for GitHub (over 100 MB), so they are submitted with the zip
-upload, not in this repository.
+# NAGP Agentic AI Assignment (Band 2 and 3.1)
 
 ## Task 1: Sunrise Hostel Concierge (single agent)
 
