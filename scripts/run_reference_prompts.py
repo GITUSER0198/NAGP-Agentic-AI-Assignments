@@ -1,9 +1,7 @@
-"""Run the brief's reference prompts R1 to R4 (plus the step-limit case) against real Gemini
-and the running MCP server, as Dhruv Goel in Room 305. Saves JSON traces and a Markdown summary
-to outputs/reference-prompts/.
+"""Run reference prompts:
 
 Needs: the MCP server running (start.bat) and GOOGLE_API_KEY in .env.
-R2's approval is given by this script on the guest's behalf, and the trace records that.
+R2 is approved by this script on the guest's behalf; the trace records the approval.
 """
 
 from __future__ import annotations

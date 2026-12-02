@@ -1,4 +1,4 @@
-"""One place to parse the guest's words for a time ("tomorrow 7 am") and to format times.
+"""Parse guest time phrases ("tomorrow 7 am") and format times for display.
 
 Stored values are ISO dates and 24-hour "HH:MM". Everything shown to people is 12-hour AM/PM.
 """
@@ -86,7 +86,7 @@ def _parse_date(text: str, today: date) -> date | None:
 
 
 def parse_when(text: str | None, now: datetime, default_time: time) -> tuple[datetime, bool]:
-    """Turn the guest's words into a datetime.
+    """Parse a guest time phrase into a datetime.
 
     Returns (when, is_now). A missing date means today; a missing time means default_time.
     """

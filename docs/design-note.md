@@ -1,41 +1,50 @@
-# Design note: Sunrise Hostel Concierge
+# Design Note: Sunrise Hostel Concierge
 
-*Dhruv Goel, Nagarro NAGP 2026, Agentic AI Task 1*
+*Dhruv Goel | Nagarro NAGP 2026 | Agentic AI, Task 1*
 
-**Why this is an agent and not a chatbot.** A chatbot maps a message to a reply. This concierge
-is given a goal (the guest's request) and a set of tools, and it decides for itself, step by
-step, which tool to call, reads the result, and decides again until it can answer. It acts on
-real state (it schedules a checkout), it refuses actions that do not fit the booking, it asks
-when the request is unclear, and it stops itself when it runs out of budget. The model chooses
-the actions; the code decides what those actions are allowed to do.
+## Why this is an agent, not a chatbot
 
-**Where the loop runs.** In `concierge/agent/graph.py`, a LangGraph `StateGraph` running inside
-the FastAPI process:
+A chatbot maps each message to a reply. The concierge is given a goal (the guest's request) and a
+set of tools, and it plans its own steps: it selects a tool, evaluates the result and decides on
+the next action until the request is resolved. It reads and changes real booking state, refuses
+actions that do not fit the booking, asks for clarification when the intent is ambiguous, and
+stops when its step budget is exhausted. The model decides *which* actions to take; the
+application code decides *what those actions are permitted to do*.
+
+## Where the loop runs
+
+The loop is a LangGraph `StateGraph` (`concierge/agent/graph.py`) executed inside the FastAPI
+web process:
 
 ```
 START -> agent -> step_guard -> approval_gate -> tools -> agent -> ... -> END
 ```
 
-`agent` calls Gemini with the MCP tools bound. If Gemini answers with tool calls, `step_guard`
-checks the per-message budget (`max_tool_steps` in `config/features.yaml`, default 5) and ends
-the run with a clear message when it would be exceeded. `tools` calls the MCP server
-(`dg-sunrise-mcp`, a separate process on streamable HTTP) as an MCP client, appends the results
-and loops back to `agent`. Short-term memory is LangGraph's `InMemorySaver`, one thread per
-signed-in session.
+- **agent** calls Gemini with the MCP tools bound.
+- **step_guard** enforces the per-request tool budget (`max_tool_steps` in
+  `config/features.yaml`, default 5) and ends the run with a clear message once it is reached.
+- **tools** invokes the MCP server (`dg-sunrise-mcp`, a separate process over streamable HTTP)
+  as an MCP client and returns the results to the agent.
+- **Short-term memory** is LangGraph's `InMemorySaver`, with one thread per signed-in session.
 
-**How approval is enforced in code.** `config/approval.yaml` lists the tools that need approval
-(`request_check_in`, `request_checkout`). For any such call, `approval_gate` first asks the MCP
-server for a *preview* (validation only, nothing written), refuses invalid actions at once, and
-otherwise calls LangGraph `interrupt()`. The graph is frozen in the checkpointer and the page
-shows an action card. Only the Approve or Reject click, sent to `/api/decision` and matched to the
-pending approval id, resumes the graph; Gemini never sees or interprets it. On approve, the
-tools node signs an approval token (HMAC over approval id, tool, guest and arguments) and the MCP
-server refuses any write without a valid token. So even a direct call to the MCP server, or a
-model that skips the gate, cannot change a booking. The system prompt mentions approval only so
-the model explains it well; it is not the safeguard.
+## How approval is enforced in code
 
-**Agent context (extra credit).** On sign-in the server stores `guest_id` and `room` in the
-session. Each run gets a `GuestContext` as LangGraph run context, and the MCP client sends it as
-signed headers. Tools read identity only from those headers. `get_my_booking` accepts an
-optional `room` on purpose: when Gemini passes "204" for Dhruv (Room 305), the server compares
-it with the signed context and returns `CONTEXT_MISMATCH`, which the trace shows.
+1. `config/approval.yaml` declares which tools require approval (`request_check_in`,
+   `request_checkout`). The system prompt is not the control.
+2. For these tools, `approval_gate` first requests a validation-only preview from the MCP server.
+   Invalid actions, such as checkout before arrival, are refused immediately.
+3. Valid actions call LangGraph `interrupt()`. The graph state is checkpointed and the guest is
+   shown an action card. Only the Approve or Reject decision, posted to `/api/decision` and
+   matched to the pending approval id, resumes the graph. The model never sees or interprets it.
+4. On approval, the tools node issues a signed approval token (HMAC over approval id, tool, guest
+   and arguments). The MCP server rejects any write without a valid token, so neither a direct
+   call to the server nor a model that bypasses the gate can change a booking.
+
+## Agent context (extra credit)
+
+At sign-in the server stores the guest id and room in the session. Each run receives a
+`GuestContext`, which the MCP client sends to the server as signed headers. Tools take identity
+only from this context, never from the model or the chat. `get_my_booking` accepts an optional
+`room` argument so the protection can be demonstrated: when the model passes room 204 for the
+guest in room 305, the server compares it with the signed context and returns
+`CONTEXT_MISMATCH`, which is visible in the trace.

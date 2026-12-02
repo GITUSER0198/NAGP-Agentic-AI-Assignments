@@ -18,7 +18,7 @@ def setup(name: str) -> None:
     root.setLevel(logging.INFO)
     root.addHandler(handler)
     if sys.stdout is None or sys.stderr is None:
-        # Started windowless: send stray prints (and uvicorn's own output) to a file too.
+        # No console when started in the background: redirect stdout and stderr to the log file.
         stream = open(log_dir / f"{name}.out.log", "a", encoding="utf-8", buffering=1)
         sys.stdout = sys.stdout or stream
         sys.stderr = sys.stderr or stream

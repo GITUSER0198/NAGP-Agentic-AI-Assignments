@@ -23,7 +23,7 @@ def make_model() -> BaseChatModel:
 
 
 def message_text(message) -> str:
-    """Plain text of a model message, whatever shape its content has."""
+    """Text content of a model message (plain string or a list of content parts)."""
     content = getattr(message, "content", "")
     if isinstance(content, str):
         return content

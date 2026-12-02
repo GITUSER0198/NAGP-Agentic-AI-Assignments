@@ -284,12 +284,12 @@ input[role="switch"]:disabled { opacity: .55; cursor: default; }
   .staff td::before { content: attr(data-label); color: var(--text-muted); font-weight: 650; }
 }
 
-/* Motion: entrances, feedback and theme changes. Skipped entirely when the device asks for reduced motion. */
+/* Animations. Disabled when prefers-reduced-motion is set. */
 @media (prefers-reduced-motion: no-preference) {
   :root { --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1); }
 
-  /* Background photo drifts slowly so the scene feels alive. */
-  /* The body must be see-through, or its colour paints over the drifting photo layer below. */
+  /* Slow pan and zoom on the background photo. */
+  /* Transparent body so the background layer stays visible. */
   body { background: transparent; }
   body::before {
     content: "";
@@ -318,7 +318,7 @@ input[role="switch"]:disabled { opacity: .55; cursor: default; }
   /* Switching between sign-in and chat. */
   .signin:not([hidden]), .workspace:not([hidden]) { animation: view-in .45s var(--ease-out) both; }
   .signin-intro { animation: rise .6s .15s var(--ease-out) both; }
-  /* "backwards" (not "both") so hover and press transforms still work after the entrance. */
+  /* fill-mode "backwards" keeps hover and press transforms working after the entrance. */
   .guest-card { animation: rise .5s calc(.25s + var(--i, 0) * 70ms) var(--ease-out) backwards; }
   .continue { animation: rise .5s .65s var(--ease-out) backwards; }
 
@@ -341,7 +341,7 @@ input[role="switch"]:disabled { opacity: .55; cursor: default; }
   .badge { transition: transform .2s var(--ease-spring); }
   .booking-card.enter .badge { animation: pop .45s .45s var(--ease-spring) both; }
 
-  /* Buttons, rows and inputs respond to touch. */
+  /* Press feedback for buttons, rows and inputs. */
   .btn, .icon-btn, .guest-card {
     transition: transform .18s var(--ease-out), box-shadow .25s var(--ease-out),
       background-color .25s ease, border-color .25s ease, color .25s ease;

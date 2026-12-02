@@ -3,8 +3,6 @@
 A single AI agent that helps a signed-in guest of **Sunrise Hostel** (fictional, all data is
 mock) look up their booking and request check-in or checkout.
 
-The hostel is just the setting. The interesting parts are how the agent works:
-
 - a **tool-calling loop** built as a LangGraph `StateGraph`, with a hard **step limit**
 - tools served by a separate **MCP server** (`dg-sunrise-mcp`, streamable HTTP)
 - **human approval enforced in code** (LangGraph `interrupt()` plus a signed approval token the
@@ -14,6 +12,16 @@ The hostel is just the setting. The interesting parts are how the agent works:
 - **short-term memory** per session
 
 Built by Dhruv Goel for the Nagarro NAGP 2026 Agentic AI assignment (Task 1).
+
+## Deliverables
+
+| Deliverable | Where |
+|---|---|
+| Working code and README | This folder, starting with this README |
+| Mock data file | `data/bookings.json` (5 guests, including one checked out and one not yet arrived) |
+| Output for the reference prompts | Traces in `outputs/reference-prompts/` (R1 to R4, plus the step limit as R5) and screenshots in `outputs/screenshots/` |
+| Short design note | `docs/design-note.md` |
+| Demo video | `SunriseHostelConcierge-demo-DhruvGoel.mp4`, submitted with the zip upload (too large for GitHub) |
 
 ## Architecture
 
@@ -39,7 +47,7 @@ MCP server dg-sunrise-mcp  (concierge/mcp_server)
 data/bookings.json (seed, tracked)   data/bookings.state.json (runtime, git-ignored)
 ```
 
-| Requirement from the brief | Where |
+| Requirement | Where |
 |---|---|
 | MCP server, two tool types | `concierge/mcp_server/server.py` |
 | Agent connects as MCP client | `concierge/agent/gateway.py` |
@@ -53,7 +61,7 @@ data/bookings.json (seed, tracked)   data/bookings.state.json (runtime, git-igno
 
 ## Tech stack
 
-Python 3.12+, LangGraph, LangChain Google GenAI (Gemini, Flash tier), the official MCP Python
+Python 3.12+, LangGraph, LangChain Google GenAI (Gemini 3.5 Flash-Lite), the official MCP Python
 SDK (FastMCP server, streamable HTTP client), FastAPI with a plain HTML/CSS/JS front end, pytest.
 
 ## Run it
@@ -80,21 +88,17 @@ python -m concierge.web
 
 Ports, model id and the demo date live in `config/settings.yaml`. Logs go to `logs/`.
 
-## Try it
+### Guest and staff views
 
-| # | Prompt | What happens |
-|---|---|---|
-| R1 | When is my checkout, and which room am I in? | `get_my_booking`, no approval |
-| R2 | Check me out tomorrow at 7 am. | Validated preview, then an action card. Approve schedules the checkout. |
-| R3 | Show me the booking for room 204. | The model tries room 204; the MCP server blocks it with `CONTEXT_MISMATCH` |
-| R4 | What's the weather today? | Politely declined, no tool call |
-| Step limit | Turn on *Settings > Demo: step limit = 1*, then ask "Look up my booking first, and then check me out tomorrow at 7 am." | `step_guard` stops the loop with a clear message |
+The guest view follows your display theme. Use the sun or moon button to save a light or dark
+preference in this browser. Booking lookups show dates, balance and the upcoming checklist below
+the reply. Check-in and checkout requests show an approval card before any booking change.
 
-Other guests show the booking rules: Test User 2 (Room 112) has not arrived, so checkout is
-refused; Test User 3 (Room 410) has already checked out.
-
-The trace panel on the right shows each graph step for every request. Each request is also
-saved as JSON under `data/traces/` (newest 200 kept).
+Open `/advanced` directly and turn on *Advanced mode on this browser*. After signing in,
+use *Advanced* in the guest header to see the request trace, change the demo step limit or
+reset the demo bookings. The switch only changes what this browser displays. The settings and
+reset endpoints remain available regardless of the switch. Requests are also saved as JSON
+under `data/traces/` (newest 200 kept).
 
 ### Checklists
 
@@ -117,7 +121,7 @@ internal steps like the minibar check and deposit release.
 set `demo_today` in `config/settings.yaml` (or `DEMO_TODAY` in `.env`) to a date inside them,
 for example `2026-11-28`. Relative times typed in chat ("tomorrow 7 am") are resolved against it.
 
-**Reset.** *Settings > Reset demo data* in the app, or `python scripts/reset_data.py`, deletes
+**Reset.** *Advanced > Reset demo data* in the app, or `python scripts/reset_data.py`, deletes
 `data/bookings.state.json` so every booking returns to the seed values.
 
 ## Tests
@@ -137,9 +141,3 @@ To regenerate the reference outputs with real Gemini (MCP server running, key in
 ```
 python scripts/run_reference_prompts.py
 ```
-
-## Security notes
-
-The sign-in is a mock (pick a guest, no password); it stands in for a real login. The parts
-that matter are real: identity is held server-side, signed with a secret shared only by the web
-app and the MCP server, and expires after five minutes. Both servers listen on 127.0.0.1 only.

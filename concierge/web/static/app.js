@@ -125,7 +125,7 @@ function push(entry) {
   transcript.push(entry);
   saveTranscript();
   if (entry.kind !== "trace" || $("trace")) renderEntry(entry);
-  // Animate only what was just added; rebuilding the transcript on reload stays still.
+  // Animate new items only, not the transcript restored on reload.
   if (entry.kind !== "trace") $("messages").lastElementChild?.classList.add("enter");
 }
 
@@ -142,7 +142,7 @@ function agentLine(bubble) {
   return line;
 }
 
-// Only fixed markup is emitted. Every text fragment passes through the escaper.
+// All text is escaped before it is inserted into the markup.
 function inlineMarkdown(text, depth = 0) {
   if (depth >= 8) return escapeHtml(text);
   const pattern = /`([^`\n]+)`|\*\*\*([^*\n]+)\*\*\*|___([^_\n]+)___|\*\*(.+?)\*\*|__(.+?)__|\*([^*\n]+)\*|_([^_\n]+)_/g;

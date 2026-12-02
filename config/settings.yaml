@@ -4,8 +4,7 @@ web_port: 47812
 mcp_port: 47813
 mcp_path: /mcp
 
-# Gemini model id. Flash-Lite answers an R1 turn in about 2 s (gemini-3.8-flash took 6 to 38 s).
-# The GEMINI_MODEL environment variable overrides it.
+# Gemini model id. Overridden by the GEMINI_MODEL environment variable.
 gemini_model: gemini-3.5-flash-lite
 
 # Pretend "today" is this date (YYYY-MM-DD). Leave blank to use the real date.

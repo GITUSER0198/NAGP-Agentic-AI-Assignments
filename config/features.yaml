@@ -3,7 +3,7 @@
 # Maximum tool calls the agent may make for one guest message.
 max_tool_steps: 5
 
-# Settings drawer switch that lowers the limit for the current session (to demo the stop).
+# Switch on the Advanced page that lowers the limit for the current session.
 demo_step_limit_switch: true
 demo_step_limit_value: 1
 

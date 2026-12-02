@@ -1,6 +1,6 @@
 """Loads the YAML config files, the .env file and the shared signing secret.
 
-Everything configurable lives in config/*.yaml so it can be changed in one place.
+All settings live in config/*.yaml.
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ def gemini_model() -> str:
 
 
 def today() -> date:
-    """The app's idea of today: demo_today from settings, or the real date."""
+    """Today's date: demo_today from settings if set, otherwise the system date."""
     override = os.environ.get("DEMO_TODAY") or settings().get("demo_today") or ""
     if str(override).strip():
         return date.fromisoformat(str(override).strip())

@@ -27,10 +27,10 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 @app.middleware("http")
 async def revalidate_pages(request: Request, call_next):
-    """Make browsers check for a newer page, script or stylesheet on every load.
+    """Send Cache-Control: no-cache for pages and static files.
 
-    The ETag still lets an unchanged file come back as a cheap 304, but an updated
-    app.js or app.css is never mixed with a stale copy from the browser cache.
+    Browsers revalidate with the ETag on each load (304 when unchanged), so an updated
+    app.js or app.css is never mixed with a stale cached copy.
     """
     response = await call_next(request)
     if not request.url.path.startswith("/api/"):
